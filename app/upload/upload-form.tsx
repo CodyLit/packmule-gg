@@ -10,6 +10,9 @@ type GameOption = {
 
 const initialState: UploadState = {};
 
+const fieldClassName = 
+    "w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition duration-150 hover:border-brand/70 hover:ring-1 hover:ring-brand/30 focus:border-brand focus:ring-2 focus:ring-brand/40 motion-reduce:transition-none";
+
 export function UploadForm({ games }: { games: GameOption[] }) {
     const [sourceType, setSourceType] = useState<"file" | "google_sheets">("file");
     const [state, formAction, isPending] = useActionState(
@@ -30,7 +33,7 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                     name="gameId"
                     required
                     defaultValue=""
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm"
+                    className={fieldClassName}
                 >
                     <option value="" disabled>
                         Select a game...
@@ -49,10 +52,10 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                     <button
                         type="button"
                         onClick={() => setSourceType("file")}
-                        className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
+                        className={`rounded-lg border px-3 py-2 text-sm font-medium transition duration-150 ${
                             sourceType === "file"
-                                ? "border-emerald-500 bg-emerald-500/10 text-emerald-300"
-                                : "border-zinc-700 bg-zinc-900 text-zinc-400"
+                                ? "border-brand bg-brand/10 text-brand"
+                                : "border-zinc-700 bg-zinc-900 text-zinc-400 hover:border-brand/60 hover:text-zinc-200"
                         }`}
                     >
                         Upload File (.xlsx / .csv)
@@ -60,10 +63,10 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                     <button
                         type="button"
                         onClick={() => setSourceType("google_sheets")}
-                        className={`rounded-lg border px=3 py=2 text=sm font=medium transition ${
+                        className={`rounded-lg border px=3 py=2 text=sm font=medium transition duration-150 ${
                             sourceType === "google_sheets"
-                                ? "border-emerald-500 bg-emerald-500/10 text-emerald-300"
-                                : "border-zinc-700 bg-zinc-900 text-zinc-400"
+                                ? "border-brand bg-brand/10 text-brand"
+                                : "border-zinc-700 bg-zinc-900 text-zinc-400 hover:border-brand/60 hover:text-zinc-200"
                         }`}
                     >
                         Google Sheets Link
@@ -82,7 +85,7 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                         type="file"
                         accept=".xlsx,.xls,.csv"
                         required
-                        className="w-full cursor-pointer rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-300 transition hover:border-emerald-500/60 file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-zinc-800 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-zinc-200 hover:file:bg-zinc-700"
+                        className={`${fieldClassName} cursor-pointer file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-zinc-800 file:px-3 file:py-1 file:text-xs file:font-medium file:text-brand hover:file:bg-zinc-700`}
                     />
                 </div>
             ) : (
@@ -96,7 +99,7 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                         type="url"
                         placeholder="https://docs.google.com/spreadsheets/d/..."
                         required
-                        className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm"
+                        className={fieldClassName}
                     />
                 </div>
             )}     
@@ -111,7 +114,7 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                         type="text"
                         placeholder="e.g., Pokémon HOME Living Dex Tracker"
                         required
-                        className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm"
+                        className={fieldClassName}
                     />
                 </div>
 
@@ -125,7 +128,7 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                             name="currentPatch"
                             type="text"
                             placeholder="e.g., HOME 3.2.2 / Reg H"
-                            className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm"
+                            className={fieldClassName}
                         />
                     </div>
                     <div>
@@ -137,7 +140,7 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                             name="versionLabel"
                             type="text"
                             defaultValue="v1.0"
-                            className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm"
+                            className={fieldClassName}
                         />
                     </div>
                 </div>
@@ -151,7 +154,7 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                             name="tags"
                             type="text"
                             placeholder="living-dex, checklist, shiny-hunting"
-                            className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm"
+                            className={fieldClassName}
                         />
                     </div>
 
@@ -164,7 +167,7 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                             name="description"
                             rows={3}
                             placeholder="What does this sheet track or calculate?"
-                            className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm"
+                            className={fieldClassName}
                             />
                     </div>
 
@@ -177,7 +180,7 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                             name="changelog"
                             type="text"
                             defaultValue="Initial upload"
-                            className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm"
+                            className={fieldClassName}
                         />
                     </div>
 
@@ -196,7 +199,7 @@ export function UploadForm({ games }: { games: GameOption[] }) {
                     <button
                         type="submit"
                         disabled={isPending}
-                        className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+                        className="w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-zinc-950 transition duration-150 hover:scale-[1.015] hover:bg-brand-hover disabled:opacity-50 disabled:hover:scale-100 motion-reduce:transition-none"
                     >
                         {isPending ? "Uploading & Inspecting Tabs..." : "Publish Spreadsheet"}
                     </button>
